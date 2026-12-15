@@ -1,0 +1,1 @@
+Auditor y validador local de archivos '.env' frente a '.env.example'.
