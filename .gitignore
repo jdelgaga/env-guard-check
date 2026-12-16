@@ -3,6 +3,7 @@ dist/
 .env
 .env.*
 !.env.example
+!.tmp-val/*/.env
 *.log
 # graphify-axet
 .graphify/
