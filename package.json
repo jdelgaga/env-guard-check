@@ -4,9 +4,9 @@
     "type": "module",
     "scripts": {
         "build": "tsc",
-        "typecheck": "tsc --noEmit",
-        "test": "node --experimental-strip-types --test tests/*.test.ts",
-        "start": "node --experimental-strip-types src/cli.ts"
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "start": "npm run build && node dist/cli.js",
+        "test": "npm run build && node --experimental-strip-types --test tests/*.test.ts"
     },
     "devDependencies": {
         "@types/node": "^22.20.8",

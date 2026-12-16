@@ -4,6 +4,8 @@ import { parseEnvFile } from './parser.js';
 import { validateEnv } from './validator.js';
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
 function main() {
   const args = parseArgs({
@@ -55,6 +57,8 @@ function main() {
   process.exit(validation.ok ? 0 : 1);
 }
 
-if (require.main === module) {
+const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMain) {
   main();
 }
